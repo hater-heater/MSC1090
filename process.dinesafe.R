@@ -17,5 +17,6 @@ averageFine <- mean(north$Amount.Fined, na.rm = TRUE) # na.rm tells R to ignore 
 cat("Average fine for establishments north of latitude 43.75:", averageFine, "\n")
 
 bakery <- data$Establishment.Type == "Bakery"
-january <- substr(data$Infraction.Date, 6, 7) == "01" # checks which rows in the dataset have an infraction date in January by taking characters 6–7 of the date string and seeing if they equal 01
+january <- substr(data$Inspection.Date, 6, 7) == "01" # checks which rows in the dataset have an inspection date in January by taking characters 6–7 of the date string and seeing if they equal 01
 BakeryJanFines <- sum(data[bakery & january, "Amount.Fined"], na.rm = TRUE)
+cat("The total amount of January fines from bakeries is", BakeryJanFines, "\n")
