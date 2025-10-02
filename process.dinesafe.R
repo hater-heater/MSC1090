@@ -4,3 +4,11 @@ args <- commandArgs(trailingOnly = TRUE)
 filename <- args[1]
 data <- read.csv(filename, stringsAsFactors = FALSE)
 cat("Processing data from file:", basename(filename), "\n") # basename gives you just the file name and gets rid everything before the last / in a path (https://docs.tibco.com/pub/enterprise-runtime-for-R/6.1.0/doc/html/Language_Reference/base/basename.html)
+
+statuses <- unique(data$Establishment.Status)
+
+cat("Total number of establishments per status type:\n")
+for (status in statuses) {
+  total <- sum(data$Establishment.Status == status)
+  cat("   ", status, "--", total, "\n")
+}
