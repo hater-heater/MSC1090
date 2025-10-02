@@ -14,3 +14,4 @@ for (status in statuses) {
 }
 
 north <- data[data$Latitude > 43.75, ]
+averageFine <- mean(north$Amount.Fined, na.rm = TRUE) # na.rm tells R to ignore the NAs and compute the mean only with the available numbers (https://www.datacamp.com/tutorial/na-rm-in-r)
