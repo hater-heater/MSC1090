@@ -6,7 +6,6 @@ data <- read.csv(filename, stringsAsFactors = FALSE)
 cat("Processing data from file:", basename(filename), "\n") # basename gives you just the file name and gets rid everything before the last / in a path (https://docs.tibco.com/pub/enterprise-runtime-for-R/6.1.0/doc/html/Language_Reference/base/basename.html)
 
 statuses <- unique(data$Establishment.Status) # identifies unique elements in Establishment Status column
-
 cat("Total number of establishments per status type:\n")
 for (status in statuses) {
   num <- sum(data$Establishment.Status == status)
@@ -19,3 +18,4 @@ cat("Average fine for establishments north of latitude 43.75:", averageFine, "\n
 
 bakery <- data$Establishment.Type == "Bakery"
 january <- substr(data$Infraction.Date, 6, 7) == "01" # checks which rows in the dataset have an infraction date in January by taking characters 6–7 of the date string and seeing if they equal 01
+BakeryJanFines <- sum(data[bakery & january, "Amount.Fined"], na.rm = TRUE)
