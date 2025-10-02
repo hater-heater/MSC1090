@@ -16,3 +16,6 @@ for (status in statuses) {
 north <- data[data$Latitude > 43.75, ]
 averageFine <- mean(north$Amount.Fined, na.rm = TRUE) # na.rm tells R to ignore the NAs and compute the mean only with the available numbers (https://www.datacamp.com/tutorial/na-rm-in-r)
 cat("Average fine for establishments north of latitude 43.75:", averageFine, "\n")
+
+bakery <- data$Establishment.Type == "Bakery"
+january <- substr(data$Infraction.Date, 6, 7) == "01" # checks which rows in the dataset have an infraction date in January by taking characters 6–7 of the date string and seeing if they equal 01
