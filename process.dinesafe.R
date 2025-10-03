@@ -8,19 +8,19 @@ cat("\nProcessing data from file:", basename(filename), "\n") # basename gives y
 statuses <- unique(data$Establishment.Status) # identifies unique elements in Establishment Status column
 cat("Total number of establishments per status type:\n")
 for (status in statuses) {
-    num <- sum(data$Establishment.Status == status)
-    cat("   ", status, "--", num, "\n")
+  num <- sum(data$Establishment.Status == status)
+  cat("   ", status, "--", num, "\n")
 }
 
 north <- data[data$Latitude > 43.75, ]
 if (nrow(north) == 0) { # no establishments north of latitude 43.75
-    cat("No establishments north of latitude 43.75 received a fine\n")
+  cat("No establishments north of latitude 43.75 received a fine\n")
 } else {
     averageFine <- mean(north$Amount.Fined, na.rm = TRUE) # na.rm tells R to ignore the NAs and compute the mean only with the available numbers (https://www.datacamp.com/tutorial/na-rm-in-r)
     if (is.nan(averageFine)) { # rows exist, but all fines are NA or 0
-        cat("No establishments north of latitude 43.75 received a fine\n")
+      cat("No establishments north of latitude 43.75 received a fine\n")
     } else {
-        cat("Average fine for establishments north of latitude 43.75:", averageFine, "\n")
+      cat("Average fine for establishments north of latitude 43.75:", averageFine, "\n")
     }
 }
 
@@ -30,7 +30,11 @@ BakeryJanFines <- sum(data[bakery & january, "Amount.Fined"], na.rm = TRUE) # nu
 cat("The total amount of January fines from bakeries is", BakeryJanFines, "\n")
 
 fines <- data[!is.na(data$Amount.Fined) & data$Amount.Fined > 0, ] # filter for rows where amount fined is greater than 0 (excludes NAs and 0)
-fineNum <- table(fines$Establishment.Type) # table looks at each unique value in fines$Establishment.Type, and counts how many times it appears
-sortedFineNum <- sort(fineNum, decreasing = TRUE)
-establishmentType <- names(sortedFineNum)[2] # gets second-most common establishment type
-cat("The establishment type with the second-most non-zero fines is:", establishmentType, "\n")
+if (nrow(fines) == 0) { # only NAs or 0 exists in Amount Fined column
+  cat("No establishments received a fine this year\n")
+} else {
+  fineNum <- table(fines$Establishment.Type) # table looks at each unique value in fines$Establishment.Type, and counts how many times it appears
+  sortedFineNum <- sort(fineNum, decreasing = TRUE)
+  establishmentType <- names(sortedFineNum)[2]
+  cat("The establishment type with the second-most non-zero fines is:", establishmentType, "\n")
+}
