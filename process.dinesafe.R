@@ -18,5 +18,8 @@ cat("Average fine for establishments north of latitude 43.75:", averageFine, "\n
 
 bakery <- data$Establishment.Type == "Bakery"
 january <- substr(data$Inspection.Date, 6, 7) == "01" # checks which rows in the dataset have an inspection date in January by taking characters 6–7 of the date string and seeing if they equal 01
-BakeryJanFines <- sum(data[bakery & january, "Amount.Fined"], na.rm = TRUE)
+BakeryJanFines <- sum(data[bakery & january, "Amount.Fined"], na.rm = TRUE) # number of rows that meet both "bakery" and "january" conditions
 cat("The total amount of January fines from bakeries is", BakeryJanFines, "\n")
+
+fines <- data[!is.na(data$Amount.Fined) & data$Amount.Fined > 0, ] # filter for rows where amount fined is greater than 0 (excludes NAs and 0)
+fineNum <- table(fines$Establishment.Type) # table() looks at each unique value in fines$Establishment.Type, and counts how many times it appear
