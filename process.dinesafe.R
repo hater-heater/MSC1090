@@ -22,4 +22,7 @@ BakeryJanFines <- sum(data[bakery & january, "Amount.Fined"], na.rm = TRUE) # nu
 cat("The total amount of January fines from bakeries is", BakeryJanFines, "\n")
 
 fines <- data[!is.na(data$Amount.Fined) & data$Amount.Fined > 0, ] # filter for rows where amount fined is greater than 0 (excludes NAs and 0)
-fineNum <- table(fines$Establishment.Type) # table() looks at each unique value in fines$Establishment.Type, and counts how many times it appear
+fineNum <- table(fines$Establishment.Type) # table looks at each unique value in fines$Establishment.Type, and counts how many times it appears
+sortedFineNum <- sort(fineNum, decreasing = TRUE)
+establishmentType <- names(sortedFineNum)[2] # gets second-most common establishment type
+cat("The establishment type with the second-most non-zero fines is:", establishmentType, "\n")
